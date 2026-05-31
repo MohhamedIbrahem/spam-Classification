@@ -1,0 +1,28 @@
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+ai_env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# VS Code
+.vscode/
+
+# Ignore test scripts
+test.py
+test_model.py
+
+# NOTE: We are NOT ignoring *.pkl or *.csv files 
+# because you need the model to be uploaded to GitHub for Render to use it!

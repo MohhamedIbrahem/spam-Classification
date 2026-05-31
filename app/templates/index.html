@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Spam Classifier</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="header">
+
+                <h1>
+                    📩 Spam Classifier
+                </h1>
+
+                <p>
+                    Detect spam messages using NLP &
+                    Machine Learning
+                </p>
+
+            </div>
+
+            <form
+                action="/predict"
+                method="POST"
+            >
+
+                <textarea
+                    name="message"
+                    placeholder="Type your message here..."
+                    required
+                >{{ message if message else '' }}</textarea>
+
+                <button type="submit">
+                    Predict Message
+                </button>
+
+            </form>
+
+                {% if prediction %}
+                <div class="result-card {{ result_class }}">
+
+                    <h3>Classification</h3>
+
+                    <div class="prediction">
+                        {{ prediction }}
+                    </div>
+
+                </div>
+                {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
